@@ -17,3 +17,19 @@
   html { overscroll-behavior-y: none; }
   body { -webkit-tap-highlight-color: transparent; }
 }
+
+#vbInstallBar { background: var(--surface, #EEEAF0); box-shadow: var(--shadow-card, 6px 6px 14px rgba(166,155,180,.55), -6px -6px 14px #fff); }
+#vbInstallBtn { background: linear-gradient(135deg, #D4125A, #F0609B); }
+#vbInstallClose { background: var(--surface, #EEEAF0); box-shadow: var(--shadow-soft, 3px 3px 8px rgba(166,155,180,.55), -3px -3px 8px #fff); }
+#vbUpdateBar button { background: #D4125A; }
+#vbIosHint { background: var(--surface, #EEEAF0); box-shadow: var(--shadow-card, 6px 6px 14px rgba(166,155,180,.55), -6px -6px 14px #fff); }
+#vbIosHint button { background: var(--surface, #EEEAF0); box-shadow: var(--shadow-soft, 3px 3px 8px rgba(166,155,180,.55), -3px -3px 8px #fff); }
+#vbInstallHelp { border: 0; border-radius: 24px; padding: 24px; max-width: min(360px, calc(100% - 32px)); background: var(--surface, #EEEAF0); color: #25253A; box-shadow: 0 20px 50px rgba(37,37,58,.3); font-family: inherit; }
+#vbInstallHelp::backdrop { background: rgba(37,37,58,.5); }
+#vbInstallHelp h2 { font-size: 18px; margin: 0 0 8px; }
+#vbInstallHelp p { margin: 0 0 18px; line-height: 1.5; color: #5F5F70; }
+#vbInstallHelp .btn { width: 100%; }
+[data-pwa-install][hidden], [data-pwa-installed][hidden] { display: none !important; }
+@media (max-width: 720px) {
+  body:has(.app-nav) #vbInstallBar, body:has(.app-nav) #vbIosHint { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}

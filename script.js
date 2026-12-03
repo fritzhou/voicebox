@@ -1,52 +1,41 @@
-// Cycle the phone's bottom nav to simulate the app being used live
-  (function(){
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("siteNav");
+  if (!toggle || !nav) return;
 
-    var navItems = document.querySelectorAll('.phone-nav > div');
-    var cards = document.querySelectorAll('.phone-card');
-    var navIndex = 0;
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.querySelector("use").setAttribute("href", open ? "#vb-close" : "#vb-menu");
+  }
 
-    function cycleNav(){
-      navItems.forEach(function(el){ el.classList.remove('active'); });
-      navItems[navIndex].classList.add('active');
-      navIndex = (navIndex + 1) % navItems.length;
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a, button")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
     }
+  });
+})();
 
-    var cardIndex = 0;
-    function cyclePulse(){
-      cards.forEach(function(el){ el.classList.remove('pulse'); });
-      if (cards.length){
-        cards[cardIndex].classList.add('pulse');
-        cardIndex = (cardIndex + 1) % cards.length;
-      }
-    }
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(".stat-card, .feature-card, .step, .install-card, .about-card");
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
 
-    if (navItems.length) setInterval(cycleNav, 1800);
-    if (cards.length) setInterval(cyclePulse, 1400);
-  })();
+  targets.forEach((el) => el.classList.add("reveal"));
 
-  // Gentle fade-up reveal for sections as they scroll into view
-  (function(){
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var targets = document.querySelectorAll('.feature-card, .step-card, .browser-mock, .download-banner');
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-    targets.forEach(function(el){
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(18px)';
-      el.style.transition = 'opacity .6s ease, transform .6s ease';
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
     });
+  }, { threshold: 0.15 });
 
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    targets.forEach(function(el){ observer.observe(el); });
-  })();
+  targets.forEach((el) => observer.observe(el));
+})();

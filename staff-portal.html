@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="app.css">
 <style>
   .stat-card {
-    background: var(--white);
+    background: var(--surface);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
     padding: 18px;
@@ -26,8 +26,8 @@
   .stat-card .label { font-size:12px; color:var(--text-secondary); margin-top:2px; }
 
   .filter-pill {
-    background: var(--white);
-    border: 1.5px solid var(--light-gray);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
     border-radius: var(--radius-pill);
     padding: 8px 18px;
     font-size:13px;
@@ -35,15 +35,15 @@
     color: var(--text-secondary);
     cursor:pointer;
   }
-  .filter-pill.active { background: var(--primary); color:white; border-color:var(--primary); }
+  .filter-pill.active { color:var(--primary-strong); box-shadow: var(--shadow-inset); }
 
-  table { width:100%; border-collapse: collapse; background:white; border-radius:var(--radius-md); overflow:hidden; }
-  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); padding:12px 14px; border-bottom:1px solid var(--light-gray); }
-  td { padding:14px; border-bottom:1px solid var(--light-gray); font-size:13px; vertical-align:top; }
+  table { width:100%; border-collapse: collapse; background: var(--surface); border-radius:var(--radius-md); box-shadow: var(--shadow-card); overflow:hidden; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); padding:12px 14px; border-bottom:1px solid rgba(166,155,180,0.28); }
+  td { padding:14px; border-bottom:1px solid rgba(166,155,180,0.28); font-size:13px; vertical-align:top; }
   .type-pill { display:inline-block; padding:4px 10px; border-radius:var(--radius-pill); font-size:11px; font-weight:700; }
-  .type-complaint { background:#F3E8FF; color:#7C3AED; }
-  .type-suggestion { background:#E3F9EF; color:var(--status-resolved); }
-  select.status-select { padding:6px 10px; border-radius:8px; border:1px solid var(--light-gray); font-size:12px; font-weight:600; }
+  .type-complaint { background:#EADBFB; color:#5B21B6; }
+  .type-suggestion { background:var(--resolved-bg); color:var(--resolved-text); }
+  select.status-select { padding:6px 10px; border-radius:10px; border:none; background: var(--surface); box-shadow: var(--shadow-soft); color: var(--text); font-size:12px; font-weight:600; }
   .icon-btn { background:none; border:none; cursor:pointer; padding:6px; color:var(--text-secondary); }
   .icon-btn:hover { color:var(--primary); }
 
@@ -66,8 +66,8 @@
     font-weight: 700;
   }
 
-  .due-badge.overdue { background:#FFEBEE; color:#E53935; }
-  .due-badge.on-track { background:#E8F5E9; color:#2E7D32; }
+  .due-badge.overdue { background:#FFE3E6; color:#B3261E; }
+  .due-badge.on-track { background:#DDF2E0; color:#1F6B27; }
   .due-badge.resolved { background:#F0F0F0; color:var(--text-secondary); }
 
   .announce-field { margin-bottom:14px; }
@@ -78,7 +78,10 @@
     width:100%;
     padding:12px 14px;
     border-radius:14px;
-    border:1.5px solid var(--light-gray);
+    border:2px solid transparent;
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
+    color: var(--text);
     font-family:inherit;
     font-size:14px;
     box-sizing:border-box;
@@ -112,15 +115,13 @@
     max-width: 520px;
     max-height: 85vh;
     overflow-y: auto;
-    background: var(--white);
+    background: var(--surface);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
   }
   .admin-modal-header {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    padding: 22px 24px 18px;
-    color: white;
+    padding: 22px 24px 8px;
+    color: var(--text);
     position: relative;
   }
   .admin-modal-header .close-btn {
@@ -130,29 +131,30 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.2);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
-  .admin-modal-header .close-btn svg { width: 16px; height: 16px; fill: white; }
+  .admin-modal-header .close-btn svg { width: 16px; height: 16px; fill: var(--text-secondary); }
   .admin-modal-header .id-line {
     font-size: 12px;
-    color: rgba(255,255,255,0.8);
+    color: var(--text-secondary);
     margin-bottom: 6px;
   }
   .admin-modal-header h2 {
     font-size: 18px;
-    color: white;
+    color: var(--text);
     margin: 0;
   }
-  .admin-modal-body { padding: 24px; }
+  .admin-modal-body { padding: 12px 24px 24px; }
   .admin-modal-body .section-label {
     font-size: 12px;
     font-weight: 700;
-    color: var(--primary);
+    color: var(--primary-strong);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -176,7 +178,8 @@
     white-space: pre-wrap;
   }
   .admin-modal-body .reply-box {
-    background: var(--nav-indicator-light);
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 14px;
     padding: 14px;
     font-size: 14px;
@@ -202,7 +205,8 @@
   .admin-modal-body .rating-comment {
     font-size: 13px;
     color: var(--text-secondary);
-    background: var(--nav-indicator-light);
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 10px;
     padding: 12px;
     margin-top: 8px;
@@ -266,7 +270,7 @@
         <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:12px; margin-bottom:24px;">
           <div class="stat-card"><div class="num" id="statComplaints">0</div><div class="label">Total Complaints</div></div>
           <div class="stat-card"><div class="num" style="color:var(--status-resolved);" id="statSuggestions">0</div><div class="label">Total Suggestions</div></div>
-          <div class="stat-card"><div class="num" style="color:var(--status-pending);" id="statPending">0</div><div class="label">Pending</div></div>
+          <div class="stat-card"><div class="num" style="color:var(--pending-text);" id="statPending">0</div><div class="label">Pending</div></div>
           <div class="stat-card"><div class="num" style="color:var(--status-reviewed);" id="statReviewed">0</div><div class="label">Reviewed</div></div>
           <div class="stat-card"><div class="num" style="color:var(--status-resolved);" id="statResolved">0</div><div class="label">Resolved</div></div>
           <div class="stat-card"><div class="num" style="color:#E53935;" id="statOverdue">0</div><div class="label">Overdue</div></div>

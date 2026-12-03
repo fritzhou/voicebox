@@ -15,7 +15,7 @@ VoiceBox was developed as a TVL-ICT capstone project at Lourdes College.
 
 The purpose of the system is to provide students with an easier and more accessible way to submit complaints and suggestions without depending only on paper forms or face-to-face communication.
 
-Students can access VoiceBox using the website or the Android application.
+Students can use VoiceBox in the browser or install it on their device as a Progressive Web App.
 
 
 ## Main Features
@@ -26,7 +26,7 @@ Students can access VoiceBox using the website or the Android application.
 - User accounts and profiles
 - Submission status updates
 - Web portal
-- Android application
+- Installable Progressive Web App (PWA)
 - Administrative dashboard
 - User management
 - Complaint and suggestion management
@@ -42,11 +42,9 @@ https://voicebox.sbs/
 Students can use the website directly through a supported browser.
 
 
-## Android Version
+## Installing VoiceBox
 
-VoiceBox also has an Android application.
-
-The APK can be downloaded from the official VoiceBox website.
+VoiceBox is a PWA, so there is no separate download. Open https://voicebox.sbs/ and choose **Install VoiceBox**, or use your browser's *Install app* / *Add to Home Screen* option.
 
 
 ## Technologies Used
@@ -76,7 +74,7 @@ The APK can be downloaded from the official VoiceBox website.
 
 ## Progressive Web App (PWA)
 
-The authenticated app and all authentication pages can be installed on a phone or desktop and used like a native app. The public landing page (`index.html`) is not part of the PWA.
+The authenticated app and all authentication pages can be installed on a phone or desktop from the browser. The install button also appears on the landing page, which itself is not cached by the app. The public landing page (`index.html`) is not part of the PWA.
 
 - `manifest.webmanifest`: app name, icons, start page (`login.html`), standalone display, shortcuts
 - `sw.js`: service worker (caches the app shell, offline fallback, never caches Supabase data)

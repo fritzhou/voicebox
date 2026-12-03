@@ -19,27 +19,31 @@
 <style>
   .tabs {
     display: flex;
-    border-bottom: 1px solid var(--light-gray);
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-inset);
     margin-bottom: 24px;
   }
   .tabs button {
     flex: 1;
     background: none;
     border: none;
-    padding: 14px 0 12px;
+    padding: 11px 0;
+    border-radius: var(--radius-pill);
     font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 14px;
     color: var(--text-secondary);
     cursor: pointer;
-    border-bottom: 2px solid transparent;
   }
   .tabs button.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
+    color: var(--primary-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
   }
   .submission-item {
-    background: var(--white);
+    background: var(--surface);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
     padding: 18px;
@@ -49,7 +53,7 @@
   }
   .submission-item:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    box-shadow: 8px 10px 18px var(--shade-dark), -6px -6px 14px var(--shade-light);
   }
   .submission-item .row-top {
     display: flex;
@@ -71,7 +75,8 @@
     width: 96px;
     height: 96px;
     border-radius: 50%;
-    background: var(--nav-indicator-light);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,12 +93,12 @@
     margin-top: 6px;
   }
   .deadline-badge.overdue {
-    background: #FFEBEE;
-    color: #E53935;
+    background: #FFE3E6;
+    color: #B3261E;
   }
   .deadline-badge.on-track {
-    background: #E8F5E9;
-    color: #2E7D32;
+    background: #DDF2E0;
+    color: #1F6B27;
   }
 
   /* ===== Details Modal ===== */
@@ -112,15 +117,13 @@
     max-width: 480px;
     max-height: 85vh;
     overflow-y: auto;
-    background: var(--white);
+    background: var(--surface);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
   }
   .details-header {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    padding: 24px 24px 20px;
-    color: white;
+    padding: 24px 24px 12px;
+    color: var(--text);
     position: relative;
   }
   .details-header .close-btn {
@@ -130,39 +133,41 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.2);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
-  .details-header .close-btn svg { width: 16px; height: 16px; fill: white; }
+  .details-header .close-btn svg { width: 16px; height: 16px; fill: var(--text-secondary); }
   .details-header .icon-circle {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.2);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 12px;
   }
-  .details-header .icon-circle svg { width: 24px; height: 24px; fill: white; }
+  .details-header .icon-circle svg { width: 24px; height: 24px; fill: var(--primary-strong); }
   .details-header h2 {
     font-size: 18px;
-    color: white;
+    color: var(--text);
     margin: 0 0 4px;
   }
   .details-header .sub-date {
     font-size: 13px;
-    color: rgba(255,255,255,0.85);
+    color: var(--text-secondary);
   }
-  .details-body { padding: 24px; }
+  .details-body { padding: 12px 24px 24px; }
   .details-body .section-label {
     font-size: 12px;
     font-weight: 700;
-    color: var(--primary);
+    color: var(--primary-strong);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -175,7 +180,8 @@
     margin-bottom: 20px;
   }
   .details-body .reply-box {
-    background: var(--nav-indicator-light);
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 14px;
     padding: 16px;
     margin-top: 8px;
@@ -208,7 +214,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #D9D9D9;
+    background: #BDB6C4;
     flex-shrink: 0;
   }
   .history-step .line {
@@ -223,7 +229,7 @@
   .history-step .step-label {
     font-weight: 700;
     font-size: 14px;
-    color: #BDBDBD;
+    color: #8F8A97;
   }
   .history-step .step-time {
     font-size: 12px;
@@ -232,7 +238,7 @@
   }
   .history-step .step-desc {
     font-size: 13px;
-    color: #BDBDBD;
+    color: #8F8A97;
     margin-top: 4px;
   }
   .history-step.reached .step-desc {
@@ -261,7 +267,7 @@
   .star-btn svg {
     width: 30px;
     height: 30px;
-    fill: #E0E0E0;
+    fill: #CFC8D6;
     transition: fill 0.1s ease;
   }
   .star-btn svg.filled {
@@ -270,7 +276,9 @@
   .rating-comment-input {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid var(--light-gray);
+    border: 2px solid transparent;
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 10px;
     padding: 10px 12px;
     font-family: 'Inter', sans-serif;
@@ -283,7 +291,8 @@
   .rating-readonly-comment {
     font-size: 13px;
     color: var(--text-secondary);
-    background: var(--nav-indicator-light);
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 10px;
     padding: 12px;
     margin-top: 4px;
@@ -311,8 +320,8 @@
   }
   .btn-danger-outline {
     background: none;
-    border: 1.5px solid #E53935;
-    color: #E53935;
+    border: 1.5px solid #B3261E;
+    color: #B3261E;
     border-radius: var(--radius-pill);
     font-weight: 700;
     cursor: pointer;
@@ -320,7 +329,9 @@
   .edit-textarea {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid var(--light-gray);
+    border: 2px solid transparent;
+    background: var(--surface);
+    box-shadow: var(--shadow-inset);
     border-radius: 10px;
     padding: 12px 14px;
     font-family: 'Inter', sans-serif;
@@ -336,7 +347,7 @@
 
 <div class="page">
 
-  <nav class="navbar">
+  <nav class="navbar app-nav">
     <div class="container">
       <a href="index.html" class="nav-brand">
         <span class="logo-badge">
@@ -405,7 +416,7 @@
       <h2 id="detailsTitle">Complaint</h2>
       <div class="sub-date" id="detailsDate"></div>
       <div style="margin-top:10px;">
-        <span class="status-badge" id="detailsStatusBadge" style="background:rgba(255,255,255,0.25); color:white;"></span>
+        <span class="status-badge" id="detailsStatusBadge" style="background:var(--nav-indicator-light); color:var(--primary-strong);"></span>
         <span class="status-badge" id="detailsDeadlineBadge" style="margin-left:6px;"></span>
       </div>
     </div>
@@ -841,12 +852,12 @@
       deadlineBadge.style.display = "inline-block";
       if (item.is_overdue) {
         deadlineBadge.textContent = "Overdue";
-        deadlineBadge.style.background = "rgba(255,255,255,0.25)";
-        deadlineBadge.style.color = "#FFCDD2";
+        deadlineBadge.style.background = "#FFE3E6";
+        deadlineBadge.style.color = "#B3261E";
       } else {
         deadlineBadge.textContent = `${item.days_remaining} day${item.days_remaining === 1 ? '' : 's'} left`;
-        deadlineBadge.style.background = "rgba(255,255,255,0.25)";
-        deadlineBadge.style.color = "white";
+        deadlineBadge.style.background = "#DDF2E0";
+        deadlineBadge.style.color = "#1F6B27";
       }
     } else {
       deadlineBadge.style.display = "none";

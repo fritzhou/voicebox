@@ -1,7 +1,7 @@
 /* VoiceBox service worker. Covers the app and authentication pages only.
    The public landing page (index) is never cached or handled here.
    Supabase API calls are never cached, so data and login are always live. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = "voicebox-shell-" + VERSION;
 const RUNTIME = "voicebox-runtime-" + VERSION;
 const SCOPE = self.registration.scope;
