@@ -1,7 +1,7 @@
 /* VoiceBox service worker. Covers the app and authentication pages only.
    The public landing page (index) is never cached or handled here.
    Supabase API calls are never cached, so data and login are always live. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = "voicebox-shell-" + VERSION;
 const RUNTIME = "voicebox-runtime-" + VERSION;
 const SCOPE = self.registration.scope;
@@ -87,6 +87,19 @@ async function handleNavigation(req) {
   }
 }
 
+// Own files: always try the network first so a new deploy shows up immediately,
+// and fall back to the cache only when offline.
+async function networkFirstAsset(req) {
+  const cache = await caches.open(SHELL);
+  try {
+    const res = await fetchWithTimeout(req, 5000);
+    if (res.ok) cache.put(req, res.clone());
+    return res;
+  } catch (e) {
+    return (await cache.match(req)) || Response.error();
+  }
+}
+
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(req);
@@ -115,6 +128,6 @@ self.addEventListener("fetch", (event) => {
 
   if (rel(req.url) === "sw.js") return;
   if (/\.(css|js|png|ico|svg|webmanifest|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(staleWhileRevalidate(req, SHELL));
+    event.respondWith(networkFirstAsset(req));
   }
 });
