@@ -72,3 +72,16 @@ The APK can be downloaded from the official VoiceBox website.
 
 - Git
 - GitHub
+
+
+## Progressive Web App (PWA)
+
+The authenticated app and all authentication pages can be installed on a phone or desktop and used like a native app. The public landing page (`index.html`) is not part of the PWA.
+
+- `manifest.webmanifest`: app name, icons, start page (`login.html`), standalone display, shortcuts
+- `sw.js`: service worker (caches the app shell, offline fallback, never caches Supabase data)
+- `pwa.js` / `pwa.css`: service worker registration, install button, update and offline notices
+- `offline.html`: shown when a page is not available offline
+- `icons/`: app icons (any, maskable, Apple touch icon)
+
+To release a change, edit the files and bump `VERSION` in `sw.js` so installed apps update.

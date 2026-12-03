@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account - VoiceBox</title>
 <link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#EC1E63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VoiceBox">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pwa.css">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="notifications-widget.css">
 
@@ -228,7 +236,7 @@
 
   document.getElementById("btnLogout").addEventListener("click", async () => {
     await supabaseClient.auth.signOut();
-    window.location.href = "index.html";
+    window.location.href = window.vbIsStandalone ? "login.html" : "index.html";
   });
 
   document.getElementById("btnEditProfile").addEventListener("click", () => {
@@ -296,5 +304,6 @@
 
   loadProfile();
 </script>
+<script src="pwa.js"></script>
 </body>
 </html>
