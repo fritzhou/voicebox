@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline - VoiceBox</title>
+<link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#EC1E63">
+<link rel="stylesheet" href="app.css">
+<style>
+  body { display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; background:#FFF5F8; font-family:inherit; }
+  .offline-card { background:#fff; border-radius:24px; box-shadow:0 2px 12px rgba(37,37,58,.08); padding:32px 24px; max-width:360px; width:calc(100% - 32px); text-align:center; }
+  .offline-card img { width:96px; height:auto; margin-bottom:8px; }
+  .offline-card h1 { font-size:22px; margin:8px 0; color:#25253A; }
+  .offline-card p { color:#6B6B7B; margin:0 0 20px; line-height:1.5; }
+  .offline-card button { background:linear-gradient(135deg,#EC1E63,#F0609B); color:#fff; border:0; border-radius:999px; padding:12px 28px; font-size:16px; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="offline-card">
+  <img src="megaphone.png" alt="VoiceBox">
+  <h1>You're offline</h1>
+  <p>VoiceBox needs an internet connection to load your submissions and send new ones. Check your connection and try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</div>
+<script>window.addEventListener("online", function(){ location.reload(); });</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+#vbInstallBar, #vbUpdateBar, #vbOfflinePill, #vbIosHint { position: fixed; z-index: 99999; font-family: inherit; }
+#vbInstallBar { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); display: none; align-items: center; gap: 10px;
+  background: #fff; border-radius: 999px; box-shadow: 0 8px 24px rgba(236,21,97,.22); padding: 8px 8px 8px 16px; max-width: calc(100% - 32px); }
+#vbInstallBar span { color: #25253A; font-size: 14px; font-weight: 600; }
+#vbInstallBar button { border: 0; cursor: pointer; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 9px 16px; }
+#vbInstallBtn { background: linear-gradient(135deg,#EC1E63,#F0609B); color: #fff; }
+#vbInstallClose { background: #EDEDF5; color: #6B6B7B; padding: 9px 12px !important; }
+#vbUpdateBar { left: 16px; right: 16px; top: calc(12px + env(safe-area-inset-top)); display: none; align-items: center; justify-content: space-between; gap: 12px;
+  background: #25253A; color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 14px; box-shadow: 0 8px 24px rgba(37,37,58,.3); }
+#vbUpdateBar button { background: #EC1E63; color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+#vbOfflinePill { left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top)); display: none; background: #FFA726; color: #fff;
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+#vbIosHint { left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: none; background: #fff; color: #25253A; border-radius: 16px;
+  padding: 14px 16px; font-size: 14px; line-height: 1.45; box-shadow: 0 8px 24px rgba(236,21,97,.22); }
+#vbIosHint button { float: right; border: 0; background: #EDEDF5; color: #6B6B7B; border-radius: 999px; padding: 4px 10px; margin-left: 8px; cursor: pointer; }
+@media (display-mode: standalone) {
+  html { overscroll-behavior-y: none; }
+  body { -webkit-tap-highlight-color: transparent; }
+}
