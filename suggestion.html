@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Submit a Suggestion - VoiceBox</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EC1E63">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,175 +29,91 @@
         <span style="color:#EC1561;">Voice</span><span style="color:#3A323F;">Box</span>
       </a>
       <div class="nav-links">
-        <a href="index.html"><span class="label">Home</span></a>
+        <a href="home.html"><span class="label">Home</span></a>
         <a href="my-submissions.html"><span class="label">My Submissions</span></a>
         <a href="login.html" id="navAccountLink" class="account-link">Log In</a>
       </div>
     </div>
   </nav>
   <main>
-    <div class="container narrow center" style="padding-top:48px;">
-      <div class="hero-badge small" style="background:var(--suggestion);">
-        <svg viewBox="0 0 24 24"><path d="M9,21c0,0.55 0.45,1 1,1h4c0.55,0 1,-0.45 1,-1v-1H9V21z M12,2C8.14,2 5,5.14 5,9c0,2.38 1.19,4.47 3,5.74V17c0,0.55 0.45,1 1,1h6c0.55,0 1,-0.45 1,-1v-2.26c1.81,-1.27 3,-3.36 3,-5.74C19,5.14 15.86,2 12,2z"/></svg>
+    <div class="container narrow center" style="padding-top:36px;">
+      <div class="hero-badge small ring suggestion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,21c0,0.55 0.45,1 1,1h4c0.55,0 1,-0.45 1,-1v-1H9V21z M12,2C8.14,2 5,5.14 5,9c0,2.38 1.19,4.47 3,5.74V17c0,0.55 0.45,1 1,1h6c0.55,0 1,-0.45 1,-1v-2.26c1.81,-1.27 3,-3.36 3,-5.74C19,5.14 15.86,2 12,2z"/></svg>
       </div>
       <h1 style="font-size:24px; margin-bottom:8px;">Submit a Suggestion</h1>
-      <p class="text-secondary" style="margin-bottom:28px;">Share an idea that could help us do better.</p>
-      <form id="suggestionForm" class="card" style="text-align:left;">
-        <div class="field">
-          <label id="labelName">Name <span class="optional">(Optional)</span></label>
-          <input type="text" id="inputName" placeholder="Your name">
+      <p class="text-secondary" style="margin-bottom:22px;">Got an idea? Help us do better.</p>
+
+      <ol class="stepper" aria-label="Progress">
+        <li class="st"><span class="dot">1</span>Category</li>
+        <li class="st"><span class="dot">2</span>Details</li>
+        <li class="st"><span class="dot">3</span>Photos</li>
+        <li class="st"><span class="dot">4</span>Review</li>
+      </ol>
+      <p class="flow-progress" id="flowProgress" aria-live="polite"></p>
+
+      <form id="flowForm" class="card flow-card" novalidate>
+        <section class="flow-step" data-step="1">
+          <h2>Choose a Category</h2>
+          <p class="step-sub">What is your suggestion about?</p>
+          <div class="cat-list" id="catList" role="radiogroup" aria-label="Category"></div>
+          <div class="field" style="margin-top:10px;"><div class="error-msg" id="catErr" style="color:var(--danger,#D32F2F);font-size:12px;">Please choose a category to continue.</div></div>
+        </section>
+
+        <section class="flow-step" data-step="2">
+          <h2>Tell Us More</h2>
+          <div class="sel-cat"><span>Category: <b id="selCat">—</b></span><button type="button" class="link-btn" id="changeCat">Change</button></div>
+          <div class="field">
+            <label id="labelName" for="inputName">Name <span class="optional">(Optional)</span></label>
+            <input type="text" id="inputName" placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label id="labelEmail" for="inputEmail">Email <span class="optional">(Optional)</span></label>
+            <input type="email" id="inputEmail" placeholder="you@example.com" autocomplete="email">
+            <div class="error-msg">Enter a valid email address.</div>
+          </div>
+          <div class="field">
+            <label for="inputDetails">Suggestion <span class="optional">(Required)</span></label>
+            <textarea id="inputDetails" placeholder="Describe your suggestion in detail..."></textarea>
+            <div class="counter" id="counter">0 / 1000</div>
+            <div class="error-msg">Please describe your suggestion.</div>
+          </div>
+        </section>
+
+        <section class="flow-step" data-step="3">
+          <h2>Add Supporting Photos</h2>
+          <p class="step-sub">Optional. Attach up to 5 photos (JPG, PNG, WEBP or GIF, max 5MB each) that help explain your suggestion.</p>
+          <label for="inputPhoto" class="photo-upload-btn" id="btnAddPhoto">
+            <svg viewBox="0 0 24 24" class="photo-icon"><path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+            <span>Add Photos</span>
+          </label>
+          <input type="file" id="inputPhoto" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+          <div class="photo-grid" id="photoGrid"></div>
+          <p class="photo-hint" id="photoCount">0 / 5 photos</p>
+          <div class="photo-err" id="photoErr" role="alert"></div>
+        </section>
+
+        <section class="flow-step" data-step="4">
+          <h2>Review &amp; Submit</h2>
+          <p class="step-sub">Check everything before sending. Use Edit to change a section.</p>
+          <div id="reviewBox"></div>
+        </section>
+
+        <div class="flow-nav">
+          <button type="button" class="btn btn-outline" id="btnBack" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="btnNext"><span class="btn-label">Next</span></button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit" hidden><span class="btn-label">Submit Suggestion</span><span class="spinner"></span></button>
         </div>
-        <div class="field">
-          <label id="labelEmail">Email <span class="optional">(Optional)</span></label>
-          <input type="email" id="inputEmail" placeholder="you@example.com">
-          <div class="error-msg">Enter a valid email address.</div>
-        </div>
-        <div class="field">
-          <label>Suggestion <span class="optional">(Required)</span></label>
-          <textarea id="inputDetails" placeholder="Share your idea in detail..."></textarea>
-          <div class="error-msg">Please share your suggestion.</div>
-        </div>
-        <div class="field">
-  <label for="inputPhoto">Photo <span class="optional">(Optional)</span></label>
-  <label for="inputPhoto" class="photo-upload-btn">
-    <svg viewBox="0 0 24 24" class="photo-icon">
-        <path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
-    </svg>
-    <span>Add Photo</span>
-</label>
-  <input
-    type="file"
-    id="inputPhoto"
-    accept="image/*"
-    hidden
-  >
-  <span id="photoFileName" class="file-name">
-    No photo selected
-  </span>
-</div>
-        <button type="submit" class="btn btn-primary btn-block" id="btnSubmit">
-          <span class="btn-label">Submit Suggestion</span>
-          <span class="spinner"></span>
-        </button>
       </form>
     </div>
     <div class="spacer-lg"></div>
   </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="notifications-widget.js"></script>
+<script src="notifications-widget.js"></script>
 <script src="supabase-client.js"></script>
 <script src="error-logger.js"></script>
-<script>
-  const MAX_PHOTO_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
-
-  function isValidEmail(email) {
-    return email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
-  function getDeviceId() {
-    let deviceId = localStorage.getItem("voicebox_device_id");
-    if (!deviceId) {
-      deviceId = crypto.randomUUID();
-      localStorage.setItem("voicebox_device_id", deviceId);
-    }
-    return deviceId;
-  }
-  async function prefillIfLoggedIn() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session) return;
-    const nameInput = document.getElementById("inputName");
-    const emailInput = document.getElementById("inputEmail");
-    const nameLabel = document.getElementById("labelName");
-    const emailLabel = document.getElementById("labelEmail");
-    emailInput.value = session.user.email || "";
-    emailInput.disabled = true;
-    emailLabel.innerHTML = "Email";
-    const { data: profile } = await supabaseClient
-      .from("profiles")
-      .select("full_name")
-      .eq("id", session.user.id)
-      .single();
-    nameInput.value = (profile && profile.full_name) || "";
-    nameInput.disabled = true;
-    nameLabel.innerHTML = "Name";
-  }
-  document.getElementById("suggestionForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const name = document.getElementById("inputName").value.trim();
-    const email = document.getElementById("inputEmail").value.trim();
-    const details = document.getElementById("inputDetails").value.trim();
-    const photoFile = document.getElementById("inputPhoto").files[0];
-    let valid = true;
-    if (!isValidEmail(email)) {
-      document.getElementById("inputEmail").parentElement.classList.add("has-error");
-      valid = false;
-    } else {
-      document.getElementById("inputEmail").parentElement.classList.remove("has-error");
-    }
-    if (!details) {
-      document.getElementById("inputDetails").parentElement.classList.add("has-error");
-      valid = false;
-    } else {
-      document.getElementById("inputDetails").parentElement.classList.remove("has-error");
-    }
-    if (photoFile && photoFile.size > MAX_PHOTO_SIZE_BYTES) {
-      showToast("Photo is too large. Please choose one under 5MB.");
-      valid = false;
-    }
-    if (!valid) return;
-    const button = document.getElementById("btnSubmit");
-    setButtonLoading(button, true, "Submitting...");
-    try {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      const userId = session ? session.user.id : null;
-      let imageUrl = "";
-      if (photoFile) {
-        const fileName = "suggestions/" + crypto.randomUUID() + "-" + photoFile.name;
-        const { error: uploadError } = await supabaseClient.storage
-          .from("voicebox-images")
-          .upload(fileName, photoFile);
-        if (uploadError) throw uploadError;
-        const { data: publicUrlData } = supabaseClient.storage
-          .from("voicebox-images")
-          .getPublicUrl(fileName);
-        imageUrl = publicUrlData.publicUrl;
-      }
-      const { error } = await supabaseClient.from("submissions").insert({
-        type: "suggestion",
-        title: details.slice(0, 60),
-        description: details,
-        name: name,
-        email: email,
-        user_id: userId,
-        image_url: imageUrl,
-        device_id: getDeviceId()
-      });
-      if (error) throw error;
-      window.location.href = "thank-you.html?type=suggestion";
-    } catch (err) {
-      setButtonLoading(button, false);
-      document.querySelector("#btnSubmit .btn-label").textContent = "Submit Suggestion";
-      showToast(err.message || "Something went wrong. Please try again.");
-    }
-  });
-  const inputPhoto = document.getElementById("inputPhoto");
-const photoFileName = document.getElementById("photoFileName");
-inputPhoto.addEventListener("change", () => {
-  if (inputPhoto.files.length) {
-    const file = inputPhoto.files[0];
-    if (file.size > MAX_PHOTO_SIZE_BYTES) {
-      showToast("Photo is too large. Please choose one under 5MB.");
-      inputPhoto.value = "";
-      photoFileName.textContent = "No photo selected";
-      return;
-    }
-    photoFileName.textContent = file.name;
-  } else {
-    photoFileName.textContent = "No photo selected";
-  }
-});
-  prefillIfLoggedIn();
-</script>
+<script>window.VB_FLOW = { type: "suggestion", label: "Suggestion", prefix: "suggestions/" };</script>
+<script src="submission-flow.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>

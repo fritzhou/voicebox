@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Log In - VoiceBox</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EC1E63">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,36 +21,49 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(37,37,58,0.5);
+    background: rgba(37,37,58,0.45);
     align-items: center;
     justify-content: center;
     z-index: 200;
-    padding: 20px;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   }
   .terms-modal-card {
     width: 100%;
     max-width: 480px;
-    max-height: 80vh;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(37,37,58,0.22), 0 4px 10px rgba(37,37,58,0.12);
+    overflow: hidden;
   }
   .terms-modal-card h2 {
+    flex: 0 0 auto;
     font-size: 18px;
-    color: var(--primary);
-    margin-bottom: 14px;
+    color: var(--primary-strong);
+    padding: 22px 24px 12px;
+    margin: 0;
+    border-bottom: 1px solid rgba(166,155,180,0.28);
   }
   .terms-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.6;
     white-space: pre-wrap;
-    flex: 1;
-    margin-bottom: 16px;
+    padding: 14px 24px;
+  }
+  .terms-modal-footer {
+    flex: 0 0 auto;
+    padding: 14px 24px 20px;
+    border-top: 1px solid rgba(166,155,180,0.28);
+    background: var(--surface);
   }
   .terms-checkbox-row {
     display: flex;
@@ -132,7 +147,8 @@
 
           <div class="field" id="fieldStudentNumber" style="display:none;">
             <label>Student Number</label>
-            <input type="text" id="inputStudentNumber" placeholder="S24-0083" maxlength="8">
+            <input type="text" id="inputStudentNumber" placeholder="S25-0001" maxlength="8" autocapitalize="characters" autocomplete="off">
+            <div class="error-msg">Student ID must look like S25-0001.</div>
             <div class="error-msg">Format should look like S24-0083.</div>
           </div>
 
@@ -201,9 +217,9 @@
 </div>
 
 <!-- ===== Terms & Conditions Modal ===== -->
-<div id="termsModal" class="terms-modal-overlay">
+<div id="termsModal" class="terms-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="terms-modal-card">
-    <h2>Terms &amp; Conditions</h2>
+    <h2 id="termsTitle">Terms &amp; Conditions</h2>
     <div class="terms-modal-body">Last updated: July 2026
 
 VoiceBox is a complaint and suggestion platform for Lourdes College students, built as a capstone project.
@@ -236,7 +252,9 @@ These terms may be updated from time to time. Continued use of VoiceBox after ch
 For questions about these terms or your data, please contact the Lourdes College administration.
 
 By creating an account, you acknowledge that you have read and agree to these terms.</div>
-    <button class="btn btn-primary btn-block" onclick="closeTermsModal()">Close</button>
+    <div class="terms-modal-footer">
+      <button type="button" class="btn btn-primary btn-block" onclick="closeTermsModal()">Close</button>
+    </div>
   </div>
 </div>
 
@@ -256,11 +274,20 @@ By creating an account, you acknowledge that you have read and agree to these te
   function openTermsModal(e) {
     e.preventDefault();
     document.getElementById("termsModal").style.display = "flex";
+    document.body.style.overflow = "hidden";
+    document.querySelector(".terms-modal-body").scrollTop = 0;
   }
 
   function closeTermsModal() {
     document.getElementById("termsModal").style.display = "none";
+    document.body.style.overflow = "";
   }
+  document.getElementById("termsModal").addEventListener("click", (ev) => {
+    if (ev.target.id === "termsModal") closeTermsModal();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeTermsModal();
+  });
 
   function selectChip(button, type) {
     const group = type === "grade" ? "[data-grade]" : "[data-strand]";
@@ -293,11 +320,13 @@ By creating an account, you acknowledge that you have read and agree to these te
       title.textContent = "Welcome Back";
       subtitle.textContent = "Log in to continue to VoiceBox.";
       submitLabel.textContent = "Log In";
+      document.getElementById("inputEmail").placeholder = "you@example.com";
       togglePrompt.textContent = "Don't have an account? Sign Up";
     } else {
       title.textContent = "Create Account";
       subtitle.textContent = "Sign up to submit and track your complaints or suggestions.";
       submitLabel.textContent = "Sign Up";
+      document.getElementById("inputEmail").placeholder = "you@lccdo.edu.ph";
       togglePrompt.textContent = "Already have an account? Log In";
     }
   }
@@ -309,16 +338,31 @@ By creating an account, you acknowledge that you have read and agree to these te
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
+  const SCHOOL_EMAIL_RE = /^[^\s@]+@lccdo\.edu\.ph$/;
+  const SCHOOL_EMAIL_MSG = "Please use your official Lourdes College email address (@lccdo.edu.ph) to create an account.";
+  const STUDENT_ID_RE = /^S\d{2}-\d{4}$/;
+  const STUDENT_ID_MSG = "Student ID must look like S25-0001.";
+  function setFieldMsg(inputId, msg) {
+    const wrap = document.getElementById(inputId).parentElement;
+    const el = wrap.querySelector(".error-msg");
+    if (el) { if (!el.dataset.def) el.dataset.def = el.textContent; el.textContent = msg || el.dataset.def; }
+  }
 
   document.getElementById("authForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const email = document.getElementById("inputEmail").value.trim();
+    const email = document.getElementById("inputEmail").value.trim().toLowerCase();
+    document.getElementById("inputEmail").value = email;
     const password = document.getElementById("inputPassword").value.trim();
     let valid = true;
 
     setFieldError("inputEmail", false);
+    setFieldMsg("inputEmail", "");
     if (!isValidEmail(email)) {
+      document.getElementById("inputEmail").parentElement.classList.add("has-error");
+      valid = false;
+    } else if (!isLoginMode && !SCHOOL_EMAIL_RE.test(email)) {
+      setFieldMsg("inputEmail", SCHOOL_EMAIL_MSG);
       document.getElementById("inputEmail").parentElement.classList.add("has-error");
       valid = false;
     } else {
@@ -335,7 +379,8 @@ By creating an account, you acknowledge that you have read and agree to these te
     if (!isLoginMode) {
       const name = document.getElementById("inputFullName").value.trim();
       const studentNumber = document.getElementById("inputStudentNumber").value.trim();
-      const studentNumberPattern = /^S\d{2}-\d{4}$/;
+      const studentNumberPattern = STUDENT_ID_RE;
+      setFieldMsg("inputStudentNumber", STUDENT_ID_MSG);
 
       if (!name) {
         document.getElementById("inputFullName").parentElement.classList.add("has-error");
@@ -435,7 +480,12 @@ By creating an account, you acknowledge that you have read and agree to these te
     } catch (err) {
       setButtonLoading(button, false);
       document.querySelector("#btnSubmitAuth .btn-label").textContent = isLoginMode ? "Log In" : "Sign Up";
-      showToast(err.message || "Something went wrong. Please try again.");
+      const m = String(err && err.message || "");
+      if (!isLoginMode && /lccdo|student id|database error saving new user/i.test(m)) {
+        showToast(/student id/i.test(m) ? STUDENT_ID_MSG : SCHOOL_EMAIL_MSG);
+      } else {
+        showToast(m || "Something went wrong. Please try again.");
+      }
     }
   });
 

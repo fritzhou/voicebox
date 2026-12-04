@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Portal - VoiceBox</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EC1E63">
 <meta name="mobile-web-app-capable" content="yes">
@@ -113,11 +115,13 @@
   .admin-modal-card {
     width: 100%;
     max-width: 520px;
-    max-height: 85vh;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overscroll-behavior: contain;
     overflow-y: auto;
     background: var(--surface);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 18px 40px rgba(37,37,58,0.22), 0 4px 10px rgba(37,37,58,0.12);
   }
   .admin-modal-header {
     padding: 22px 24px 8px;
@@ -613,13 +617,18 @@
 
     document.getElementById("adminModalName").textContent = record.name || "—";
     document.getElementById("adminModalEmail").textContent = record.email || "—";
-    document.getElementById("adminModalDescription").textContent = record.description || "";
+    document.getElementById("adminModalDescription").textContent = (record.category ? "Category: " + record.category + "\n\n" : "") + (record.description || "");
 
     const photoSection = document.getElementById("adminModalPhotoSection");
     const photoEl = document.getElementById("adminModalPhoto");
     if (record.image_url) {
-      photoEl.src = record.image_url;
+      photoEl.src = (Array.isArray(record.image_urls) && record.image_urls[0]) || record.image_url;
       photoSection.style.display = "block";
+    document.querySelectorAll(".vb-extra-photo").forEach(n => n.remove());
+    (Array.isArray(record.image_urls) ? record.image_urls.slice(1) : []).forEach(u => {
+      const im = document.createElement("img"); im.src = u; im.className = photoEl.className + " vb-extra-photo"; im.alt = "Submission photo"; im.style.display = "block"; im.style.marginTop = "10px";
+      photoEl.after(im);
+    });
     } else {
       photoSection.style.display = "none";
     }
