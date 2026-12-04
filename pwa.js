@@ -66,7 +66,9 @@
   var dismissedKey = "vb_install_dismissed";
   var installedKey = "vb_installed";
   var dismissed = safe(function () { return localStorage.getItem(dismissedKey); });
-  var installed = standalone || safe(function () { return localStorage.getItem(installedKey); });
+  // Only "installed" when actually running as the app. A leftover flag from an uninstalled app must not hide the button.
+  safe(function () { localStorage.removeItem(installedKey); });
+  var installed = standalone;
   var deferred = null;
   var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|chrome|android/i.test(navigator.userAgent);
@@ -120,16 +122,23 @@
     });
   }
 
+  // If Chrome can see the app installed on this device, say so; otherwise stay "not installed".
+  if (!standalone && navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then(function (apps) {
+      if (apps && apps.length && !deferred) { installed = true; refreshButtons(); }
+    }).catch(function () {});
+  }
+
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
+    installed = false; refreshButtons(); // the browser offering install proves it is not installed
     if (document.body) offerBar(); else document.addEventListener("DOMContentLoaded", offerBar);
   });
 
   window.addEventListener("appinstalled", function () {
     installed = true;
     deferred = null;
-    safe(function () { localStorage.setItem(installedKey, "1"); });
     var bar = document.getElementById("vbInstallBar"); if (bar) bar.remove();
     refreshButtons();
     if (typeof showToast === "function") showToast("VoiceBox was added to your device.");

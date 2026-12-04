@@ -699,3 +699,12 @@ main a:not([class]) {
 .flow-nav .btn[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .flow-step { animation: none; } }
 @media (max-width: 380px) { .stepper .st { font-size: 10px; } .stepper .st .dot { width: 32px; height: 32px; } .stepper::before { top: 16px; } }
+
+/* ===== Overflow safety: long words/URLs must wrap, never widen the page ===== */
+html { max-width: 100%; overflow-x: hidden; }
+body { max-width: 100%; overflow-x: clip; }
+main, .container, .card, .submission-item, .row-top, .details-card, .admin-modal-card { min-width: 0; }
+main p, main h1, main h2, main h3, main span, main div, .notif-item, .details-body, .row-top .desc { overflow-wrap: anywhere; }
+.submission-item .row-top > .desc { flex: 1 1 0; min-width: 0; }
+.submission-item .row-top > .status-badge { flex: 0 0 auto; }
+img, video, svg { max-width: 100%; }

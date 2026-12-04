@@ -1031,3 +1031,15 @@ section {
     transform: none;
   }
 }
+
+/* Landing: nothing inside a section may widen the page on phones */
+header, section, footer, .preview, .install-card, .about-card { overflow-x: clip; max-width: 100%; }
+.install-card > *, .about-card > *, .hero-copy, .hero-inner > * { min-width: 0; }
+@media (max-width: 720px) { .pv-float { max-width: 62vw; } }
+
+/* Home-screen mock: tiles must stay inside their box */
+.home-screen { box-sizing: border-box; }
+.hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hs-icon { min-width: 0; width: 100%; box-sizing: border-box; }
+.hs-app em { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-app { overflow: visible; } .hs-app img { max-width: 40px; border-radius: 11px; } .hs-app em { overflow: visible; }
