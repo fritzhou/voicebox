@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Log In - VoiceBox</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/vb-favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/vb-favicon-16.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EC1E63">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VoiceBox">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/vb-apple-touch-icon.png">
 <link rel="stylesheet" href="pwa.css">
 <link rel="stylesheet" href="app.css">
 <style>
@@ -65,28 +65,38 @@
     border-top: 1px solid rgba(166,155,180,0.28);
     background: var(--surface);
   }
-  .terms-checkbox-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 16px;
-  }
+  .terms-checkbox-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 4px; }
   .terms-checkbox-row input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    margin-right: 8px;
-    accent-color: var(--primary);
+    -webkit-appearance: none; appearance: none;
+    flex: 0 0 22px; width: 22px; min-width: 22px; max-width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; cursor: pointer;
+    border-radius: 7px; border: 2px solid #C9BFD0; background: #fff; background-image: none; box-shadow: none;
+    display: grid; place-content: center; transition: background .15s, border-color .15s;
   }
-  .terms-checkbox-row label {
-    font-size: 13px;
-    color: var(--text-secondary);
-    flex: 1;
+  .terms-checkbox-row input[type="checkbox"]:checked {
+    background: #EC1E63; border-color: #EC1E63; background-image: none; box-shadow: none;
   }
-  .terms-checkbox-row .view-terms-link {
-    color: var(--primary);
-    font-weight: 700;
-    cursor: pointer;
-    margin-left: 6px;
+  .terms-checkbox-row input[type="checkbox"]:checked::after {
+    content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px);
   }
+  .terms-checkbox-row input[type="checkbox"]:focus-visible { outline: 3px solid rgba(236,30,99,.35); outline-offset: 2px; }
+  .terms-checkbox-row label { font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+  .terms-checkbox-row .view-terms-link { background: none; border: none; padding: 6px; margin-left: auto; color: var(--primary-strong); font-weight: 700; font-size: 13px; cursor: pointer; }
+  .field-hint { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 52px; }
+  .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: none; background: none; cursor: pointer; border-radius: 50%; display: grid; place-items: center; }
+  .pw-toggle svg { width: 22px; height: 22px; fill: var(--text-secondary); }
+  .pw-toggle[aria-pressed="true"] svg { fill: var(--primary-strong); }
+  .pw-guide { margin-top: 12px; }
+  .pw-meter { height: 10px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-inset); overflow: hidden; }
+  .pw-fill { height: 100%; width: 0; border-radius: 999px; background: #E53935; transition: width .25s ease, background .25s ease; }
+  .pw-label { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+  .pw-label b { color: var(--text); }
+  .pw-rules { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .pw-rules li { position: relative; padding-left: 26px; font-size: 13px; color: var(--text-secondary); }
+  .pw-rules li::before { content: ""; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #C9BFD0; box-sizing: border-box; background: #fff; }
+  .pw-rules li.ok { color: #1B7F4B; }
+  .pw-rules li.ok::before { background: #2E9E5E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/12px no-repeat; border-color: #2E9E5E; }
 </style>
 </head>
 <body>
@@ -140,16 +150,17 @@
         <form id="authForm" style="text-align:left;">
 
           <div class="field" id="fieldFullName" style="display:none;">
-            <label>Full Name</label>
-            <input type="text" id="inputFullName" placeholder="Fritz Vohn">
-            <div class="error-msg">This field is required.</div>
+            <label for="inputFullName">Username</label>
+            <input type="text" id="inputFullName" placeholder="Choose a username" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false">
+            <div class="field-hint">3 to 30 characters. Letters, numbers, spaces, dots, dashes or underscores.</div>
+            <div class="error-msg">Enter a username (3 to 30 characters, no special symbols other than . - _).</div>
           </div>
 
           <div class="field" id="fieldStudentNumber" style="display:none;">
-            <label>Student Number</label>
-            <input type="text" id="inputStudentNumber" placeholder="S25-0001" maxlength="8" autocapitalize="characters" autocomplete="off">
+            <label for="inputStudentNumber">Student Number</label>
+            <input type="text" id="inputStudentNumber" placeholder="S25-0001" maxlength="8" inputmode="numeric" autocomplete="off">
+            <div class="field-hint">Just type the numbers. We add the S and the dash for you.</div>
             <div class="error-msg">Student ID must look like S25-0001.</div>
-            <div class="error-msg">Format should look like S24-0083.</div>
           </div>
 
           <div class="field" id="fieldGrade" style="display:none;">
@@ -170,16 +181,6 @@
             </div>
           </div>
 
-          <div class="field" id="fieldTerms" style="display:none;">
-            <div class="terms-checkbox-row">
-              <input type="checkbox" id="checkboxTerms">
-              <label for="checkboxTerms">
-                I agree to the Terms &amp; Conditions
-                <span class="view-terms-link" onclick="openTermsModal(event)">View</span>
-              </label>
-            </div>
-          </div>
-
           <div class="field">
             <label>Email</label>
             <input type="email" id="inputEmail" placeholder="you@example.com">
@@ -187,12 +188,36 @@
           </div>
 
           <div class="field">
-            <label>Password</label>
-            <input type="password" id="inputPassword" placeholder="At least 6 characters">
-            <div class="error-msg">Password must be at least 6 characters.</div>
+            <label for="inputPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="inputPassword" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pwEye" d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+              </button>
+            </div>
+            <div class="error-msg" id="pwError">Password must be at least 6 characters.</div>
+            <div id="pwGuide" class="pw-guide" style="display:none;" aria-live="polite">
+              <div class="pw-meter" aria-hidden="true"><div class="pw-fill" id="pwFill"></div></div>
+              <div class="pw-label">Password strength: <b id="pwLabel">Too weak</b></div>
+              <ul class="pw-rules">
+                <li data-rule="len">At least 8 characters</li>
+                <li data-rule="lower">One lowercase letter (a-z)</li>
+                <li data-rule="upper">One uppercase letter (A-Z)</li>
+                <li data-rule="num">One number (0-9)</li>
+                <li data-rule="sym">One special character (! @ # $ % ...)</li>
+              </ul>
+            </div>
           </div>
 
-          <div style="text-align:right; margin-bottom:8px;">
+          <div class="field" id="fieldTerms" style="display:none;">
+            <div class="terms-checkbox-row">
+              <input type="checkbox" id="checkboxTerms">
+              <label for="checkboxTerms">I agree to the Terms &amp; Conditions</label>
+              <button type="button" class="view-terms-link" onclick="openTermsModal(event)">View</button>
+            </div>
+          </div>
+
+          <div id="forgotRow" style="text-align:right; margin-bottom:8px;">
             <a href="forgot-password.html" class="link-text">Forgot Password?</a>
           </div>
 
@@ -220,36 +245,37 @@
 <div id="termsModal" class="terms-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="terms-modal-card">
     <h2 id="termsTitle">Terms &amp; Conditions</h2>
-    <div class="terms-modal-body">Last updated: July 2026
+    <div class="terms-modal-body">Last updated: December 2026
 
-VoiceBox is a complaint and suggestion platform for Lourdes College students, built as a capstone project.
+ABOUT VOICEBOX
+VoiceBox is a complaint and suggestion platform made for students. It is a capstone project, owned and developed by the TVL-ICT Group 4 students. It is not owned or operated by Lourdes College as an institution.
 
 1. WHAT WE COLLECT
-When you create an account, we collect your full name, email address, student number, grade level, and strand. When you submit a complaint or suggestion, we store the content you provide, along with the date and time. If you submit anonymously as a guest, we still collect a device identifier to prevent spam, but no personal account information.
+When you create an account, we collect your username, school email address, student number, grade level, and strand. When you submit a complaint or suggestion, we store the content you provide, any photos you attach, and the date and time. If you submit as a guest, we still collect a device identifier to prevent spam, but no personal account information.
 
 2. HOW WE USE YOUR INFORMATION
-Your information is used solely to operate VoiceBox: to associate submissions with your account, to notify you of status updates, and to allow school staff to review and respond to complaints and suggestions. We do not sell, rent, or share your information with any third party outside of Lourdes College's administration.
+Your information is used only to run VoiceBox: to link submissions to your account, to notify you of status updates, and to let the reviewers who are given access respond to complaints and suggestions. We do not sell, rent, or share your information with any outside third party.
 
 3. WHO CAN SEE YOUR SUBMISSIONS
-Only you and authorized school staff (administrators) can view the content of your submissions. Other students cannot see your complaints, suggestions, or personal profile information. This is enforced at the database level through Row Level Security, not just through the app's interface.
+Only you and the authorized reviewers (administrators) can view the content of your submissions. Other students cannot see your complaints, suggestions, or personal profile information. This is enforced at the database level through Row Level Security, not just through the app's interface.
 
 4. YOUR CONTROL OVER SUBMISSIONS
-You may edit or withdraw a submission within one hour of creating it, as long as it has not yet been reviewed. Once withdrawn, a submission cannot be reopened by anyone, including staff. After the one-hour window or once a submission has been reviewed, it can no longer be edited or withdrawn.
+You may edit or withdraw a submission within one hour of creating it, as long as it has not yet been reviewed. Once withdrawn, a submission cannot be reopened by anyone. After the one-hour window or once a submission has been reviewed, it can no longer be edited or withdrawn.
 
 5. ACCOUNT SECURITY
-You are responsible for keeping your password secure. If you suspect unauthorized access to your account, please contact the school administration immediately.
+You are responsible for keeping your password secure. Use a strong password and do not share it. If you suspect unauthorized access to your account, change your password and contact the VoiceBox development team (TVL-ICT Group 4).
 
 6. ACCEPTABLE USE
 VoiceBox is intended for genuine complaints and suggestions related to school life. Do not use this platform to submit false reports, harassing content, or spam. To prevent abuse, submissions are limited to 5 per day per account or device.
 
 7. DATA RETENTION
-Your submissions and account information are retained for as long as your account remains active, or as required for the school's recordkeeping purposes.
+Your submissions and account information are kept for as long as your account remains active or as needed to operate the project.
 
 8. CHANGES TO THESE TERMS
-These terms may be updated from time to time. Continued use of VoiceBox after changes constitutes acceptance of the updated terms.
+These terms may be updated from time to time. Continued use of VoiceBox after changes means you accept the updated terms.
 
 9. CONTACT
-For questions about these terms or your data, please contact the Lourdes College administration.
+For questions about these terms or your data, please contact the VoiceBox development team, TVL-ICT Group 4.
 
 By creating an account, you acknowledge that you have read and agree to these terms.</div>
     <div class="terms-modal-footer">
@@ -315,6 +341,11 @@ By creating an account, you acknowledge that you have read and agree to these te
     ["fieldFullName", "fieldStudentNumber", "fieldGrade", "fieldStrand", "fieldTerms"].forEach(id => {
       document.getElementById(id).style.display = isLoginMode ? "none" : "block";
     });
+    document.getElementById("pwGuide").style.display = isLoginMode ? "none" : "block";
+    document.getElementById("inputPassword").autocomplete = isLoginMode ? "current-password" : "new-password";
+    document.getElementById("inputPassword").placeholder = isLoginMode ? "Enter your password" : "Create a strong password";
+    document.getElementById("forgotRow").style.display = isLoginMode ? "block" : "none";
+    if (!isLoginMode) updatePwGuide();
 
     if (isLoginMode) {
       title.textContent = "Welcome Back";
@@ -342,6 +373,25 @@ By creating an account, you acknowledge that you have read and agree to these te
   const SCHOOL_EMAIL_MSG = "Please use your official Lourdes College email address (@lccdo.edu.ph) to create an account.";
   const STUDENT_ID_RE = /^S\d{2}-\d{4}$/;
   const STUDENT_ID_MSG = "Student ID must look like S25-0001.";
+  const USERNAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{1,28}[A-Za-z0-9]$/;
+  const PW_RULES = {
+    len: (p) => p.length >= 8, lower: (p) => /[a-z]/.test(p), upper: (p) => /[A-Z]/.test(p),
+    num: (p) => /[0-9]/.test(p), sym: (p) => /[^A-Za-z0-9\s]/.test(p)
+  };
+  function pwScore(p) { return Object.keys(PW_RULES).filter(k => PW_RULES[k](p)).length; }
+  function updatePwGuide() {
+    const p = document.getElementById("inputPassword").value;
+    const score = p ? pwScore(p) : 0;
+    document.querySelectorAll("#pwGuide [data-rule]").forEach(li => li.classList.toggle("ok", PW_RULES[li.dataset.rule](p)));
+    const fill = document.getElementById("pwFill"), label = document.getElementById("pwLabel");
+    const level = !p ? ["Too weak", "#E53935", 0] : score <= 2 ? ["Weak", "#E53935", 33] : score <= 4 ? ["Medium", "#F5A623", 66] : ["Strong", "#2E9E5E", 100];
+    fill.style.width = level[2] + "%"; fill.style.background = level[1]; label.textContent = level[0];
+  }
+  function formatStudentId(raw) {
+    const d = raw.replace(/\D/g, "").slice(0, 6);
+    if (!d) return "";
+    return "S" + d.slice(0, 2) + (d.length > 2 ? "-" + d.slice(2) : "");
+  }
   function setFieldMsg(inputId, msg) {
     const wrap = document.getElementById(inputId).parentElement;
     const el = wrap.querySelector(".error-msg");
@@ -369,12 +419,11 @@ By creating an account, you acknowledge that you have read and agree to these te
       document.getElementById("inputEmail").parentElement.classList.remove("has-error");
     }
 
-    if (password.length < 6) {
-      document.getElementById("inputPassword").parentElement.classList.add("has-error");
-      valid = false;
-    } else {
-      document.getElementById("inputPassword").parentElement.classList.remove("has-error");
-    }
+    const pwField = document.getElementById("inputPassword").closest(".field");
+    const pwOk = isLoginMode ? password.length >= 6 : (Object.keys(PW_RULES).every(k => PW_RULES[k](password)));
+    document.getElementById("pwError").textContent = isLoginMode ? "Password must be at least 6 characters." : "Please meet all the password requirements below.";
+    pwField.classList.toggle("has-error", !pwOk);
+    if (!pwOk) valid = false;
 
     if (!isLoginMode) {
       const name = document.getElementById("inputFullName").value.trim();
@@ -382,7 +431,7 @@ By creating an account, you acknowledge that you have read and agree to these te
       const studentNumberPattern = STUDENT_ID_RE;
       setFieldMsg("inputStudentNumber", STUDENT_ID_MSG);
 
-      if (!name) {
+      if (!USERNAME_RE.test(name)) {
         document.getElementById("inputFullName").parentElement.classList.add("has-error");
         valid = false;
       } else {
@@ -445,6 +494,7 @@ By creating an account, you acknowledge that you have read and agree to these te
         if (emailCheck) {
           setButtonLoading(button, false);
           document.querySelector("#btnSubmitAuth .btn-label").textContent = "Sign Up";
+          setFieldMsg("inputEmail", "An account with this email already exists. Try logging in instead.");
           document.getElementById("inputEmail").parentElement.classList.add("has-error");
           showToast("An account with this email already exists. Try logging in instead.");
           return;
@@ -514,6 +564,20 @@ By creating an account, you acknowledge that you have read and agree to these te
 
     sessionStorage.removeItem("voicebox_signup_draft");
   }
+
+  // Live helpers
+  document.getElementById("inputPassword").addEventListener("input", () => { if (!isLoginMode) updatePwGuide(); });
+  document.getElementById("pwToggle").addEventListener("click", () => {
+    const i = document.getElementById("inputPassword"), t = document.getElementById("pwToggle");
+    const show = i.type === "password"; i.type = show ? "text" : "password";
+    t.setAttribute("aria-pressed", String(show)); t.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+  document.getElementById("inputStudentNumber").addEventListener("input", (e) => {
+    e.target.value = formatStudentId(e.target.value);
+    e.target.parentElement.classList.remove("has-error");
+  });
+  document.getElementById("inputFullName").addEventListener("input", (e) => e.target.parentElement.classList.remove("has-error"));
+  document.getElementById("inputEmail").addEventListener("input", (e) => { e.target.parentElement.classList.remove("has-error"); setFieldMsg("inputEmail", ""); });
 
   updateModeDisplay();
 </script>

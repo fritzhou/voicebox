@@ -18,25 +18,25 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/vb-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/vb-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/maskable-192.png",
+      "src": "/icons/vb-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/maskable-512.png",
+      "src": "/icons/vb-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -49,7 +49,7 @@
       "url": "/complaint.html",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "/icons/vb-icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -61,7 +61,7 @@
       "url": "/suggestion.html",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "/icons/vb-icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -73,7 +73,7 @@
       "url": "/my-submissions.html",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "/icons/vb-icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

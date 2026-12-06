@@ -1,7 +1,7 @@
 /* VoiceBox service worker. Covers the app and authentication pages only.
    The public landing page (index) is never cached or handled here.
    Supabase API calls are never cached, so data and login are always live. */
-const VERSION = "v6";
+const VERSION = "v8";
 const SHELL = "voicebox-shell-" + VERSION;
 const RUNTIME = "voicebox-runtime-" + VERSION;
 const SCOPE = self.registration.scope;
@@ -16,7 +16,7 @@ const ASSETS = [
   "app.css", "notifications-widget.css", "pwa.css",
   "supabase-client.js", "error-logger.js", "notifications-widget.js", "pwa.js",
   "favicon.ico", "megaphone.png", "submission-flow.js", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/logo-256.png", "icons/favicon-32.png"
+  "icons/vb-icon-192.png", "icons/vb-icon-512.png", "icons/vb-apple-touch-icon.png", "icons/vb-logo-256.png", "icons/vb-favicon-32.png"
 ];
 const CDN_HOSTS = ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];
 const REQUIRED = ["login", "offline"];
